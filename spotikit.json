@@ -2,6 +2,7 @@
   "type": "extension",
   "name": "Liquid Lyrics",
   "description": "A modern lyrics extension designed for Liquify & Glowify with adaptive styling for other themes",
+  "branch": "spotikit",
   "preview": "preview.png",
   "readme": "README.md",
   "authors": [
