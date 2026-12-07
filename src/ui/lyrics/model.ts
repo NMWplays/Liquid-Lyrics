@@ -329,14 +329,6 @@ function creditSourceLine(lyrics: Lyrics): string {
 
   if (provider === "local") return custom ? `Synced by ${custom}` : "Custom sync";
   if (custom) return `Synced by ${custom}`;
-  if (provider === "spicy") {
-    if (lyrics.source === "spl") {
-      const maker = cleanText(lyrics.TTMLUploadMetadata?.Maker?.username) ||
-        cleanText(lyrics.TTMLUploadMetadata?.Uploader?.username);
-      return maker ? `via Spicy Lyrics (community) · Made by @${maker}` : "via Spicy Lyrics (community)";
-    }
-    return "via Spicy Lyrics";
-  }
   if (provider === "spotify") return "via Spotify";
   return "";
 }

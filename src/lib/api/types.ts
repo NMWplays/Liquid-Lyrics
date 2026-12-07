@@ -17,7 +17,6 @@ export interface APIResponse<T> {
   status: APIStatus;
   data: T | null;
   error?: APIError;
-  queued?: boolean;
 }
 
 export interface LyricsHandler {
@@ -43,11 +42,6 @@ type RomanizedText = {
   TransliteratedText?: string | null;
 };
 
-export type SpicyTTMLUploadMetadata = {
-  Maker?: { username?: string; id?: string; avatar?: string };
-  Uploader?: { username?: string; id?: string; avatar?: string };
-};
-
 type CommonStates = {
   HasRomanizedText: boolean;
   NeedsRomanization: boolean;
@@ -55,8 +49,6 @@ type CommonStates = {
   IsRTL: boolean;
   Provider: LyricsProviders;
   HasTransliterations: boolean;
-  source: string;
-  TTMLUploadMetadata: SpicyTTMLUploadMetadata;
 };
 
 export type TimeRange = {
