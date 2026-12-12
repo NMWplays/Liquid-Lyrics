@@ -53,7 +53,7 @@ Furigana only shows up on songs that actually have Japanese in them.
 ### Settings Menu
 
 Liquid Lyrics has a full settings menu. Open it from the gear in the top right of the lyrics
-page, or from the Spicetify profile menu under **Liquid Lyrics Settings**.
+page, or from the profile menu under **Liquid Lyrics Settings**.
 
 Almost everything can be changed there: buttons, the interface, the lyrics page, fullscreen
 behaviour, backgrounds, the media player, the sidebar card and the lyrics themselves. There is
@@ -203,9 +203,6 @@ off, most of it can be changed in the settings.
 
 ### Marketplace Installation
 
-Once Liquid Lyrics is available in the Spicetify Marketplace, you will be able to install it
-directly from there.
-
 1. Open Spotify
 2. Open the Spicetify Marketplace
 3. Search for Liquid Lyrics
@@ -234,6 +231,14 @@ Then enable the extension:
 ```bash
 spicetify config extensions liquid-lyrics.js
 spicetify apply
+```
+
+### Building from source
+
+```bash
+npm install
+npm run build    # dist/liquid-lyrics.js
+npm run deploy   # builds and copies it into Spicetify's extensions folder
 ```
 
 ## Compatibility
