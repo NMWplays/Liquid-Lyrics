@@ -9,6 +9,41 @@ const FALLBACK_BACKDROP = "blur(32px)";
 const SECTION_SELECTOR = NPV_SECTION;
 const OWN_SURFACES = '[class*="liquid-lyrics"]';
 const ACCENT_EDGE = "var(--liquid-lyrics-accent-outline)";
+const LIQUIFY_LENS_TARGETS = [
+  {
+    selector: [
+      ".ll-header-btn",
+      ".ll-empty-create-btn",
+      ".liquid-lyrics-song-card",
+      ".ll-card-preview-time",
+      ".liquid-lyrics-control-pill",
+      ".liquid-lyrics-tooltip",
+      ".liquid-lyrics-sidebar-card",
+      ".ll-sidebar-control-island",
+      ".ll-sidebar-mini-create-btn",
+      ".ll-editor-account-chip",
+      ".ll-editor-submissions-btn",
+      ".ll-editor-auth-dialog",
+      ".ll-editor-auth-input",
+      ".ll-editor-auth-secondary",
+      ".ll-report-reason",
+      ".ll-report-detail",
+      ".ll-review-bar",
+      ".ll-editor-menu",
+      ".ll-editor-confirm-dialog",
+      ".ll-editor-submissions-dialog",
+      '.liquid-lyrics-panel[data-card-frame="cover"] .ll-song-card-cover-wrap:hover .ll-song-card-btn',
+      '.liquid-lyrics-panel[data-card-frame="cover"] .ll-song-card-cover-wrap:has(:focus-visible) .ll-song-card-btn',
+      ".ll-volume-pill",
+      '.liquid-lyrics-panel:not([data-card-frame="cover"]) .ll-song-card-heart',
+      ".ll-settings-section-nav-scroll-btn",
+      ".ll-settings-popover",
+      ".ll-settings-select-menu",
+      ".ll-roman-menu",
+    ].join(", "),
+  },
+  { selector: ".ll-settings-panel, .ll-gallery, .ll-ob-card", blur: 5 },
+];
 
 const RESYNC_DEBOUNCE_MS = 350;
 const RESYNC_MIN_INTERVAL_MS = 1500;
@@ -19,6 +54,7 @@ let lastSignature = "";
 let pendingSync = 0;
 let lastSyncAt = 0;
 let cachedSurface: HTMLElement | null = null;
+let lensRegistered = false;
 
 export function registerThemeBridge() {
   syncThemeSurface();
@@ -59,6 +95,7 @@ export function syncThemeSurface() {
 
   const liquifyGlass = document.getElementById(LIQUIFY_GLASS_ID) !== null;
   root.classList.toggle(LIQUIFY_GLASS_CLASS, liquifyGlass);
+  if (liquifyGlass) registerLiquifyLens();
 
   if (hasSupportedTheme(liquifyGlass)) {
     if (root.classList.contains(ADOPTED_CLASS)) {
@@ -205,4 +242,12 @@ export function themeBlurPx(fallback = 32): number {
   const root = getComputedStyle(document.documentElement);
   const match = /blur\(([\d.]+)px\)/.exec(root.getPropertyValue("--liquid-lyrics-surface-backdrop"));
   return match ? clamp(Number(match[1]), 0, 200) : fallback;
+}
+
+function registerLiquifyLens() {
+  if (lensRegistered) return;
+  const glass = (window as any).liquifyGlass;
+  if (typeof glass?.lens !== "function") return;
+  glass.lens(LIQUIFY_LENS_TARGETS);
+  lensRegistered = true;
 }
