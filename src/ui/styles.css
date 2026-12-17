@@ -308,23 +308,6 @@
   animation-duration: calc(var(--ll-bg-spin-duration, 30s) * 5 / 6) !important;
 }
 
-.liquid-lyrics-transparent-controls {
-  position: fixed;
-  top: 0;
-  right: 0;
-  z-index: 2147483500;
-  width: var(--ll-transparent-controls-width);
-  height: var(--ll-transparent-controls-height);
-  pointer-events: none;
-  opacity: 0;
-  backdrop-filter: brightness(2.12);
-  -webkit-backdrop-filter: brightness(2.12);
-  transition:
-    opacity 260ms ease,
-    width 250ms ease,
-    height 250ms ease;
-}
-
 .liquid-lyrics-header {
   position: absolute;
   top: 0;
@@ -2098,15 +2081,6 @@
   position: fixed;
   inset: 0;
   background: black;
-}
-
-.liquid-lyrics-panel.ll-fullscreen-mode .liquid-lyrics-transparent-controls,
-.liquid-lyrics-editor.visible .liquid-lyrics-transparent-controls {
-  opacity: 1;
-}
-
-.ll-custom-window-controls .liquid-lyrics-transparent-controls {
-  display: none;
 }
 
 .liquid-lyrics-panel.ll-fullscreen-mode .liquid-lyrics-header {
@@ -5440,6 +5414,34 @@
   display: none;
 }
 
+@property --ll-nav-fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ll-nav-fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.ll-settings-section-nav {
+  -webkit-mask-image: linear-gradient(to right, transparent calc(var(--ll-nav-fade-l) * 0.6), #000 var(--ll-nav-fade-l), #000 calc(100% - var(--ll-nav-fade-r)), transparent calc(100% - var(--ll-nav-fade-r) * 0.6));
+  mask-image: linear-gradient(to right, transparent calc(var(--ll-nav-fade-l) * 0.6), #000 var(--ll-nav-fade-l), #000 calc(100% - var(--ll-nav-fade-r)), transparent calc(100% - var(--ll-nav-fade-r) * 0.6));
+  transition:
+    --ll-nav-fade-l 0.3s ease,
+    --ll-nav-fade-r 0.3s ease;
+}
+
+.ll-settings-section-nav-wrap.hasStart .ll-settings-section-nav {
+  --ll-nav-fade-l: 64px;
+}
+
+.ll-settings-section-nav-wrap.hasEnd .ll-settings-section-nav {
+  --ll-nav-fade-r: 64px;
+}
+
 .ll-settings-section-nav-btn {
   flex: 0 0 auto;
   height: 28px;
@@ -5465,8 +5467,9 @@
 }
 
 .ll-settings-section-nav-scroll-btn {
-  position: fixed;
-  z-index: 2147483602;
+  position: absolute;
+  z-index: 2;
+  top: 10px;
   backdrop-filter: var(--liquid-lyrics-surface-backdrop);
   -webkit-backdrop-filter: var(--liquid-lyrics-surface-backdrop);
   width: 30px;
@@ -5484,7 +5487,16 @@
     transform 0.28s cubic-bezier(0.3, 2.25, 0.32, 1),
     box-shadow 0.28s ease,
     background-color 0.2s ease,
-    opacity 0.2s ease;
+    opacity 0.25s ease;
+  transform: scale(0.7);
+}
+
+.ll-settings-section-nav-scroll-btn.isLeft {
+  left: 6px;
+}
+
+.ll-settings-section-nav-scroll-btn.isRight {
+  right: 6px;
 }
 
 .ll-settings-section-nav-scroll-btn svg {
@@ -5501,6 +5513,7 @@
 .ll-settings-section-nav-scroll-btn.is-visible {
   opacity: 1;
   pointer-events: auto;
+  transform: scale(1);
 }
 
 .ll-settings-section-nav-scroll-btn:hover {

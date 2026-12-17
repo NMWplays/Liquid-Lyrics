@@ -231,13 +231,11 @@ private build(): void {
 
     shell.append(header, steps, body, transport.el);
 
-    const transparentControls = h("div", "liquid-lyrics-transparent-controls");
-    transparentControls.setAttribute("aria-hidden", "true");
     const { width: tcWidth, height: tcHeight } = readControlsStrip();
     overlay.style.setProperty("--ll-transparent-controls-width", `${tcWidth}px`);
     overlay.style.setProperty("--ll-transparent-controls-height", `${tcHeight}px`);
 
-    overlay.append(glass, transparentControls, shell);
+    overlay.append(glass, shell);
     document.body.appendChild(overlay);
 
     overlay.addEventListener("click", () => menu.classList.remove("open"));

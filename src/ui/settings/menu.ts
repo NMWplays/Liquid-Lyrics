@@ -49,7 +49,6 @@ const CLOSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19
 
 let syncControls: Array<() => void> = [];
 let closing = false;
-let navScrollButtons: HTMLElement[] = [];
 let bodyScroller: SmoothScroller | null = null;
 let generation = 0;
 
@@ -106,8 +105,6 @@ export function closeSettingsMenu() {
   hideTooltip();
   bodyScroller?.destroy();
   bodyScroller = null;
-  for (const button of navScrollButtons) button.remove();
-  navScrollButtons = [];
 
   overlay.classList.remove("visible");
   overlay.classList.add("closing");
@@ -243,40 +240,25 @@ function buildSearchIsland(sections: SectionSpec[], body: HTMLElement): HTMLElem
     nav.appendChild(button);
   }
 
-  wrap.append(nav);
-  island.append(input, wrap);
-
   const scrollLeft = createNavScrollButton("isLeft", "Scroll sections left", () => scrollNav(nav, -1));
   const scrollRight = createNavScrollButton("isRight", "Scroll sections right", () => scrollNav(nav, 1));
 
-  navScrollButtons = [scrollLeft, scrollRight];
+  wrap.append(nav, scrollLeft, scrollRight);
+  island.append(input, wrap);
 
   const updateArrows = () => {
-    const overlay = document.getElementById(OVERLAY_ID);
-    if (!overlay || !nav.isConnected) return;
-    if (scrollLeft.parentElement !== overlay) overlay.append(scrollLeft, scrollRight);
-
-    const rect = nav.getBoundingClientRect();
     const maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
-    const top = Math.round(rect.top + 10);
-
-    scrollLeft.style.top = `${top}px`;
-    scrollLeft.style.left = `${Math.round(rect.left + 12)}px`;
-    scrollRight.style.top = `${top}px`;
-    scrollRight.style.left = `${Math.round(rect.right - 42)}px`;
-
-    scrollLeft.classList.toggle("is-visible", nav.scrollLeft > 1);
-    scrollRight.classList.toggle("is-visible", nav.scrollLeft < maxScroll - 1);
+    const hasStart = nav.scrollLeft > 1;
+    const hasEnd = nav.scrollLeft < maxScroll - 1;
+    wrap.classList.toggle("hasStart", hasStart);
+    wrap.classList.toggle("hasEnd", hasEnd);
+    scrollLeft.classList.toggle("is-visible", hasStart);
+    scrollRight.classList.toggle("is-visible", hasEnd);
   };
 
   nav.addEventListener("scroll", updateArrows, { passive: true });
-  window.addEventListener("resize", updateArrows);
-  const start = performance.now();
-  const track = () => {
-    updateArrows();
-    if (performance.now() - start < 650 && document.getElementById(OVERLAY_ID)) requestAnimationFrame(track);
-  };
-  requestAnimationFrame(track);
+  new ResizeObserver(updateArrows).observe(nav);
+  requestAnimationFrame(updateArrows);
 
   return island;
 }

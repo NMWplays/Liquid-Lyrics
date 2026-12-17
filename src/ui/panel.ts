@@ -122,7 +122,6 @@ export function createPanel(): HTMLElement {
   glassBg.className = "liquid-lyrics-glass-bg";
 
   background = new LyricsBackground("panel");
-  const transparentControls = createTransparentControlsOverlay();
 
   const header = document.createElement("div");
   header.className = "liquid-lyrics-header";
@@ -153,7 +152,7 @@ export function createPanel(): HTMLElement {
 
   const controls = createControlPill();
 
-  panel.append(background.el, glassBg, transparentControls, header, view, controls);
+  panel.append(background.el, glassBg, header, view, controls);
   applyPanelOptionClasses(panel);
   syncTransparentControlsOverlay(panel);
   syncLiquifyFloatingPlayer(panel);
@@ -514,13 +513,6 @@ function createExternalLinkButton(className: string, icon: string, label: string
   });
   registerTooltip(button, label);
   return button;
-}
-
-function createTransparentControlsOverlay(): HTMLElement {
-  const overlay = document.createElement("div");
-  overlay.className = "liquid-lyrics-transparent-controls";
-  overlay.setAttribute("aria-hidden", "true");
-  return overlay;
 }
 
 function createTransportRow(): HTMLElement {
